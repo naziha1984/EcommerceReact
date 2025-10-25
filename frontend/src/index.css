@@ -1,27 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  * {
+    @apply border-muted;
+  }
+  
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-bg text-text font-poppins;
+    scroll-behavior: smooth;
+    background: radial-gradient(ellipse at top, #0A0F1C 0%, #000000 100%);
+  }
+  
+  body {
+    @apply bg-bg text-text antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background: radial-gradient(ellipse at top, #0A0F1C 0%, #000000 100%);
+  }
+  
+  /* Custom scrollbar for High-Tech theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-card;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+    box-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+    box-shadow: 0 0 15px rgba(107, 255, 227, 0.5);
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  /* High-Tech Button Styles */
+  .btn-neon {
+    @apply bg-transparent border-2 border-primary text-primary font-medium py-3 px-6 rounded-lg transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-neon hover:bg-primary hover:text-bg relative overflow-hidden;
   }
   
-  .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  .btn-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 207, 255, 0.3), transparent);
+    transition: left 0.5s;
   }
   
-  .input-field {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  .btn-neon:hover::before {
+    left: 100%;
   }
   
-  .card {
-    @apply bg-white rounded-lg shadow-md border border-gray-200;
+  .btn-cyber {
+    @apply bg-cyber-gradient text-bg font-medium py-4 px-8 rounded-lg transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-neon-lg border border-primary font-orbitron tracking-wider;
+  }
+  
+  .btn-ghost-cyber {
+    @apply bg-transparent hover:bg-primary/10 text-primary hover:text-accent font-medium py-2 px-4 rounded-lg transition-all duration-300 ease-out border border-primary/30 hover:border-accent;
+  }
+  
+  /* High-Tech Input Styles */
+  .input-cyber {
+    @apply w-full px-4 py-3 bg-card border border-primary/30 rounded-lg text-text placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300 backdrop-blur-sm;
+  }
+  
+  /* High-Tech Card Styles */
+  .card-cyber {
+    @apply bg-card/80 backdrop-blur-cyber rounded-xl shadow-2xl border border-primary/20 hover:border-primary/40 transition-all duration-300;
+  }
+  
+  .card-hover-cyber {
+    @apply card-cyber transition-all duration-300 ease-out hover:transform hover:-translate-y-2 hover:shadow-neon hover:border-primary/60;
+  }
+  
+  /* High-Tech Typography */
+  .heading-cyber {
+    @apply font-orbitron text-4xl md:text-6xl font-bold text-text tracking-wider uppercase;
+    text-shadow: 0 0 20px rgba(0, 207, 255, 0.5);
+  }
+  
+  .heading-secondary-cyber {
+    @apply font-orbitron text-2xl md:text-4xl font-semibold text-text tracking-wide;
+  }
+  
+  .text-cyber {
+    @apply text-text font-poppins;
+  }
+  
+  .text-muted-cyber {
+    @apply text-muted text-sm;
+  }
+  
+  .text-neon {
+    @apply text-primary font-medium;
+    text-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
+  }
+  
+  /* High-Tech Badge */
+  .badge-cyber {
+    @apply bg-primary text-bg text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-accent/30;
+    box-shadow: 0 0 15px rgba(0, 207, 255, 0.3);
+  }
+  
+  /* High-Tech Navigation */
+  .nav-link-cyber {
+    @apply text-text/80 hover:text-primary transition-colors duration-300 font-medium hover:shadow-neon;
+  }
+  
+  /* High-Tech Modal */
+  .modal-overlay-cyber {
+    @apply fixed inset-0 bg-bg/90 backdrop-blur-cyber z-50;
+  }
+  
+  .modal-content-cyber {
+    @apply bg-card/90 backdrop-blur-cyber border border-primary/30 rounded-2xl shadow-2xl;
+  }
+  
+  /* High-Tech Animations */
+  .animate-fade-in-cyber {
+    @apply animate-fade-in;
+  }
+  
+  .animate-slide-up-cyber {
+    @apply animate-slide-up;
+  }
+  
+  .animate-scale-in-cyber {
+    @apply animate-scale-in;
+  }
+  
+  .animate-neon-pulse {
+    animation: neonPulse 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-cyber-glow {
+    animation: cyberGlow 1.5s ease-in-out infinite alternate;
+  }
+  
+  /* Glassmorphism Effects */
+  .glass-cyber {
+    @apply bg-card/20 backdrop-blur-cyber border border-primary/20;
+  }
+  
+  .glass-cyber-strong {
+    @apply bg-card/40 backdrop-blur-cyber border border-primary/30;
+  }
+  
+  /* Focus states for accessibility */
+  .focus-ring-cyber {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-bg;
+  }
+  
+  /* Neon Divider */
+  .divider-cyber {
+    @apply h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+    box-shadow: 0 0 10px rgba(0, 207, 255, 0.5);
+  }
+  
+  /* Cyber Grid Background */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 207, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 207, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 }

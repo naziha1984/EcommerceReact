@@ -1,0 +1,582 @@
+[
+  {
+    "_id": "1",
+    "name": "iPhone 15 Pro",
+    "description": "Latest iPhone with advanced features",
+    "price": 999,
+    "originalPrice": 1099,
+    "category": "smartphones",
+    "brand": "Apple",
+    "stock": 50,
+    "sku": "IPH15PRO001",
+    "weight": 187,
+    "images": [
+      "data:image/jpeg;base64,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"
+    ],
+    "features": [
+      "A17 Pro Chip",
+      "48MP Camera",
+      "Titanium Design"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Super Retina XDR",
+      "Storage": "128GB",
+      "Color": "Natural Titanium"
+    },
+    "rating": {
+      "average": 4.8,
+      "count": 150
+    },
+    "isActive": true,
+    "tags": [
+      "smartphone",
+      "apple",
+      "premium"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:16:12.519Z"
+  },
+  {
+    "_id": "2",
+    "name": "Samsung Galaxy S24",
+    "description": "Powerful Android smartphone",
+    "price": 899,
+    "originalPrice": 999,
+    "category": "smartphones",
+    "brand": "Samsung",
+    "stock": 30,
+    "sku": "SGS24PRO001",
+    "weight": 167,
+    "images": [
+      "https://www.bing.com/th/id/OIP.FpxLz2z3K0uTLDDu0ZNBMgHaHc?w=215&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+    ],
+    "features": [
+      "Snapdragon 8 Gen 3",
+      "200MP Camera",
+      "AI Features"
+    ],
+    "specifications": {
+      "Display": "6.2-inch Dynamic AMOLED",
+      "Storage": "256GB",
+      "Color": "Titanium Gray"
+    },
+    "rating": {
+      "average": 4.6,
+      "count": 89
+    },
+    "isActive": true,
+    "tags": [
+      "smartphone",
+      "samsung",
+      "android"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:21:42.286Z"
+  },
+  {
+    "_id": "3",
+    "name": "Google Pixel 8 Pro",
+    "description": "AI-powered smartphone with advanced camera",
+    "price": 799,
+    "originalPrice": 899,
+    "category": "smartphones",
+    "brand": "Google",
+    "stock": 35,
+    "sku": "PIXEL8PRO001",
+    "weight": 213,
+    "images": [
+      "/images/pixel-8-pro.jpg"
+    ],
+    "features": [
+      "Google Tensor G3",
+      "50MP Camera",
+      "AI Magic Eraser"
+    ],
+    "specifications": {
+      "Display": "6.7-inch LTPO OLED",
+      "Storage": "128GB",
+      "Color": "Obsidian"
+    },
+    "rating": {
+      "average": 4.7,
+      "count": 120
+    },
+    "isActive": true,
+    "tags": [
+      "smartphone",
+      "google",
+      "ai"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "4",
+    "name": "MacBook Pro M3",
+    "description": "Professional laptop with M3 chip",
+    "price": 1999,
+    "originalPrice": 2199,
+    "category": "laptops",
+    "brand": "Apple",
+    "stock": 25,
+    "sku": "MBP-M3-001",
+    "weight": 1600,
+    "images": [
+      "/images/macbook-pro.jpg"
+    ],
+    "features": [
+      "M3 Chip",
+      "Retina Display",
+      "Touch Bar"
+    ],
+    "specifications": {
+      "Display": "14-inch Liquid Retina XDR",
+      "Storage": "512GB SSD",
+      "RAM": "16GB"
+    },
+    "rating": {
+      "average": 4.9,
+      "count": 120
+    },
+    "isActive": true,
+    "tags": [
+      "laptop",
+      "apple",
+      "professional"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "5",
+    "name": "Dell XPS 13",
+    "description": "Ultrabook with InfinityEdge display",
+    "price": 1299,
+    "originalPrice": 1399,
+    "category": "laptops",
+    "brand": "Dell",
+    "stock": 40,
+    "sku": "DELL-XPS13-001",
+    "weight": 1270,
+    "images": [
+      "/images/dell-xps13.jpg"
+    ],
+    "features": [
+      "InfinityEdge Display",
+      "Intel i7",
+      "Thunderbolt 4"
+    ],
+    "specifications": {
+      "Display": "13.4-inch FHD+",
+      "Processor": "Intel Core i7",
+      "RAM": "16GB LPDDR5"
+    },
+    "rating": {
+      "average": 4.5,
+      "count": 85
+    },
+    "isActive": true,
+    "tags": [
+      "laptop",
+      "dell",
+      "ultrabook"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "6",
+    "name": "ASUS ROG Strix G15",
+    "description": "Gaming laptop with RTX 4060",
+    "price": 1499,
+    "originalPrice": 1699,
+    "category": "laptops",
+    "brand": "ASUS",
+    "stock": 20,
+    "sku": "ASUS-ROG-G15",
+    "weight": 2100,
+    "images": [
+      "/images/asus-rog-g15.jpg"
+    ],
+    "features": [
+      "RTX 4060",
+      "AMD Ryzen 7",
+      "144Hz Display"
+    ],
+    "specifications": {
+      "Display": "15.6-inch FHD 144Hz",
+      "GPU": "NVIDIA RTX 4060",
+      "RAM": "16GB DDR5"
+    },
+    "rating": {
+      "average": 4.4,
+      "count": 75
+    },
+    "isActive": true,
+    "tags": [
+      "laptop",
+      "gaming",
+      "asus"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "7",
+    "name": "Sony WH-1000XM5",
+    "description": "Premium noise-canceling headphones",
+    "price": 399,
+    "originalPrice": 449,
+    "category": "audio",
+    "brand": "Sony",
+    "stock": 75,
+    "sku": "SONY-WH1000XM5",
+    "weight": 250,
+    "images": [
+      "/images/sony-wh1000xm5.jpg"
+    ],
+    "features": [
+      "Noise Canceling",
+      "30h Battery",
+      "Hi-Res Audio"
+    ],
+    "specifications": {
+      "Driver": "30mm Dynamic",
+      "Frequency": "4Hz-40kHz",
+      "Battery": "30 hours"
+    },
+    "rating": {
+      "average": 4.7,
+      "count": 200
+    },
+    "isActive": true,
+    "tags": [
+      "headphones",
+      "sony",
+      "audio"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "8",
+    "name": "AirPods Pro 2",
+    "description": "Wireless earbuds with active noise cancellation",
+    "price": 249,
+    "originalPrice": 279,
+    "category": "audio",
+    "brand": "Apple",
+    "stock": 100,
+    "sku": "AIRPODS-PRO2",
+    "weight": 5.4,
+    "images": [
+      "/images/airpods-pro2.jpg"
+    ],
+    "features": [
+      "Active Noise Cancellation",
+      "Spatial Audio",
+      "6h Battery"
+    ],
+    "specifications": {
+      "Driver": "Custom Apple Driver",
+      "Battery": "6h + 24h case",
+      "Connectivity": "Bluetooth 5.3"
+    },
+    "rating": {
+      "average": 4.8,
+      "count": 300
+    },
+    "isActive": true,
+    "tags": [
+      "earbuds",
+      "apple",
+      "wireless"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "9",
+    "name": "Bose QuietComfort 45",
+    "description": "Premium noise-canceling headphones",
+    "price": 329,
+    "originalPrice": 379,
+    "category": "audio",
+    "brand": "Bose",
+    "stock": 60,
+    "sku": "BOSE-QC45",
+    "weight": 240,
+    "images": [
+      "/images/bose-qc45.jpg"
+    ],
+    "features": [
+      "Noise Canceling",
+      "24h Battery",
+      "Comfortable"
+    ],
+    "specifications": {
+      "Driver": "Custom Bose Driver",
+      "Battery": "24 hours",
+      "Connectivity": "Bluetooth 5.1"
+    },
+    "rating": {
+      "average": 4.6,
+      "count": 150
+    },
+    "isActive": true,
+    "tags": [
+      "headphones",
+      "bose",
+      "noise-canceling"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "10",
+    "name": "iPad Pro 12.9\"",
+    "description": "Professional tablet with M2 chip",
+    "price": 1099,
+    "originalPrice": 1199,
+    "category": "tablets",
+    "brand": "Apple",
+    "stock": 60,
+    "sku": "IPAD-PRO-129",
+    "weight": 682,
+    "images": [
+      "/images/ipad-pro.jpg"
+    ],
+    "features": [
+      "M2 Chip",
+      "Liquid Retina XDR",
+      "Apple Pencil Support"
+    ],
+    "specifications": {
+      "Display": "12.9-inch Liquid Retina XDR",
+      "Storage": "256GB",
+      "Cellular": "Wi-Fi + Cellular"
+    },
+    "rating": {
+      "average": 4.8,
+      "count": 95
+    },
+    "isActive": true,
+    "tags": [
+      "tablet",
+      "apple",
+      "professional"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "11",
+    "name": "Samsung Galaxy Tab S9",
+    "description": "Premium Android tablet with S Pen",
+    "price": 799,
+    "originalPrice": 899,
+    "category": "tablets",
+    "brand": "Samsung",
+    "stock": 45,
+    "sku": "GALAXY-TAB-S9",
+    "weight": 498,
+    "images": [
+      "/images/galaxy-tab-s9.jpg"
+    ],
+    "features": [
+      "S Pen Included",
+      "AMOLED Display",
+      "5G Ready"
+    ],
+    "specifications": {
+      "Display": "11-inch Dynamic AMOLED",
+      "Storage": "128GB",
+      "S Pen": "Included"
+    },
+    "rating": {
+      "average": 4.5,
+      "count": 80
+    },
+    "isActive": true,
+    "tags": [
+      "tablet",
+      "samsung",
+      "s-pen"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "12",
+    "name": "Apple Watch Series 9",
+    "description": "Advanced smartwatch with health monitoring",
+    "price": 399,
+    "originalPrice": 449,
+    "category": "smartwatches",
+    "brand": "Apple",
+    "stock": 80,
+    "sku": "APPLE-WATCH-S9",
+    "weight": 39,
+    "images": [
+      "/images/apple-watch-s9.jpg"
+    ],
+    "features": [
+      "Health Monitoring",
+      "GPS",
+      "18h Battery"
+    ],
+    "specifications": {
+      "Display": "Always-On Retina",
+      "Battery": "18 hours",
+      "Connectivity": "GPS + Cellular"
+    },
+    "rating": {
+      "average": 4.7,
+      "count": 250
+    },
+    "isActive": true,
+    "tags": [
+      "smartwatch",
+      "apple",
+      "health"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "13",
+    "name": "Samsung Galaxy Watch 6",
+    "description": "Premium smartwatch with advanced health features",
+    "price": 299,
+    "originalPrice": 349,
+    "category": "smartwatches",
+    "brand": "Samsung",
+    "stock": 70,
+    "sku": "GALAXY-WATCH-6",
+    "weight": 28.7,
+    "images": [
+      "/images/galaxy-watch-6.jpg"
+    ],
+    "features": [
+      "Health Monitoring",
+      "Sleep Tracking",
+      "40h Battery"
+    ],
+    "specifications": {
+      "Display": "1.3-inch Super AMOLED",
+      "Battery": "40 hours",
+      "Connectivity": "Bluetooth 5.3"
+    },
+    "rating": {
+      "average": 4.4,
+      "count": 120
+    },
+    "isActive": true,
+    "tags": [
+      "smartwatch",
+      "samsung",
+      "health"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "14",
+    "name": "PlayStation 5",
+    "description": "Next-gen gaming console",
+    "price": 499,
+    "originalPrice": 549,
+    "category": "gaming",
+    "brand": "Sony",
+    "stock": 15,
+    "sku": "PS5-CONSOLE",
+    "weight": 4200,
+    "images": [
+      "/images/ps5-console.jpg"
+    ],
+    "features": [
+      "4K Gaming",
+      "Ray Tracing",
+      "SSD Storage"
+    ],
+    "specifications": {
+      "CPU": "AMD Zen 2",
+      "GPU": "AMD RDNA 2",
+      "Storage": "825GB SSD"
+    },
+    "rating": {
+      "average": 4.9,
+      "count": 500
+    },
+    "isActive": true,
+    "tags": [
+      "console",
+      "sony",
+      "gaming"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "15",
+    "name": "Xbox Series X",
+    "description": "Most powerful Xbox console",
+    "price": 499,
+    "originalPrice": 549,
+    "category": "gaming",
+    "brand": "Microsoft",
+    "stock": 12,
+    "sku": "XBOX-SERIES-X",
+    "weight": 4450,
+    "images": [
+      "/images/xbox-series-x.jpg"
+    ],
+    "features": [
+      "4K Gaming",
+      "Ray Tracing",
+      "Quick Resume"
+    ],
+    "specifications": {
+      "CPU": "AMD Zen 2",
+      "GPU": "AMD RDNA 2",
+      "Storage": "1TB SSD"
+    },
+    "rating": {
+      "average": 4.8,
+      "count": 400
+    },
+    "isActive": true,
+    "tags": [
+      "console",
+      "microsoft",
+      "gaming"
+    ],
+    "createdAt": "2025-10-25T18:13:16.770Z",
+    "updatedAt": "2025-10-25T18:13:16.770Z"
+  },
+  {
+    "_id": "1761416531140",
+    "name": "ABAYA",
+    "description": "pour femme voilee",
+    "price": 50,
+    "originalPrice": 50,
+    "category": "electronics",
+    "brand": "khaliji",
+    "stock": 100,
+    "sku": "SKU-1761416531140",
+    "weight": 2,
+    "images": [
+      "https://theabayacompany.london/cdn/shop/products/image_8acdd053-80ec-4cbd-8c34-d0c6ed7fbbef.jpg?v=1656334295&width=1946"
+    ],
+    "features": [],
+    "specifications": {},
+    "rating": {
+      "average": 0,
+      "count": 0
+    },
+    "isActive": true,
+    "tags": [],
+    "createdAt": "2025-10-25T18:22:11.140Z",
+    "updatedAt": "2025-10-25T18:22:11.140Z"
+  }
+]

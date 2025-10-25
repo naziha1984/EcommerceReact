@@ -1,35 +1,110 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useCallback, memo } from 'react';
+import { motion } from 'framer-motion';
+import { Search, X, Zap, Cpu } from 'lucide-react';
 
-const SearchBar = () => {
+const SearchBar = memo(({ onSearch, placeholder = "Rechercher des produits...", className = "" }) => {
   const [query, setQuery] = useState('');
-  const navigate = useNavigate();
+  const [isFocused, setIsFocused] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSearch = useCallback((e) => {
     e.preventDefault();
-    if (query.trim()) {
-      navigate(`/products?search=${encodeURIComponent(query.trim())}`);
+    if (onSearch) {
+      onSearch(query);
     }
-  };
+  }, [query, onSearch]);
+
+  const handleClear = useCallback(() => {
+    setQuery('');
+    if (onSearch) {
+      onSearch('');
+    }
+  }, [onSearch]);
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md">
-      <div className="relative">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search products..."
-          className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-        />
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-      </div>
-    </form>
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3 }}
+      className={`relative ${className}`}
+    >
+      <form onSubmit={handleSearch} className="relative">
+        <motion.div
+          animate={isFocused ? { scale: 1.02 } : { scale: 1 }}
+          transition={{ duration: 0.2 }}
+          className="relative"
+        >
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={placeholder}
+            className="input-cyber w-full pl-12 pr-12 py-3 focus:shadow-neon transition-all duration-300"
+          />
+          
+          {/* Search Icon */}
+          <motion.div
+            animate={isFocused ? { scale: 1.1, rotate: 5 } : { scale: 1, rotate: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2"
+          >
+            <Search className="h-5 w-5 text-primary" />
+          </motion.div>
+          
+          {/* Clear Button */}
+          {query && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0 }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={handleClear}
+              type="button"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 text-muted hover:text-primary transition-colors duration-300"
+            >
+              <X className="h-4 w-4" />
+            </motion.button>
+          )}
+          
+          {/* Tech Indicator */}
+          <motion.div
+            animate={isFocused ? { opacity: 1 } : { opacity: 0.3 }}
+            transition={{ duration: 0.2 }}
+            className="absolute -top-1 -right-1"
+          >
+            <div className="flex items-center space-x-1">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              >
+                <Cpu className="h-3 w-3 text-accent" />
+              </motion.div>
+              <motion.div
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 1, repeat: Infinity }}
+              >
+                <Zap className="h-3 w-3 text-primary" />
+              </motion.div>
+            </div>
+          </motion.div>
+        </motion.div>
+        
+        {/* Focus Ring Effect */}
+        {isFocused && (
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.8, opacity: 0 }}
+            className="absolute inset-0 border-2 border-primary/50 rounded-lg blur-sm pointer-events-none"
+          />
+        )}
+      </form>
+    </motion.div>
   );
-};
+});
+
+SearchBar.displayName = 'SearchBar';
 
 export default SearchBar;

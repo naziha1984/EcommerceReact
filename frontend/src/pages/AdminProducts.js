@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Plus, Edit, Trash2, Eye, Cpu, Zap, Brain, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { productsAPI } from '../utils/api';
 import AdminProductForm from '../components/AdminProductForm';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const AdminProducts = () => {
   const { user } = useAuth();
@@ -36,10 +39,13 @@ const AdminProducts = () => {
     if (isEditProduct && id) {
       const fetchProduct = async () => {
         try {
+          setLoading(true);
           const res = await productsAPI.getProduct(id);
           setEditingProduct(res.data.data);
         } catch (error) {
           console.error('Error fetching product:', error);
+        } finally {
+          setLoading(false);
         }
       };
       fetchProduct();
@@ -47,7 +53,7 @@ const AdminProducts = () => {
   }, [isEditProduct, id]);
 
   const handleDelete = async (productId) => {
-    if (window.confirm('Are you sure you want to delete this product?')) {
+    if (window.confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
       try {
         await productsAPI.deleteProduct(productId);
         setProducts(products.filter(p => p._id !== productId));
@@ -77,21 +83,24 @@ const AdminProducts = () => {
 
   if (user?.role !== 'admin') {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900">Access Denied</h1>
-          <p className="text-gray-600">You need admin privileges to access this page.</p>
+      <div className="min-h-screen bg-bg cyber-grid">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center card-cyber p-8"
+          >
+            <Shield className="h-16 w-16 text-primary mx-auto mb-4" />
+            <h1 className="heading-secondary-cyber mb-4">Accès Refusé</h1>
+            <p className="text-muted">Vous devez avoir les privilèges d'administrateur pour accéder à cette page.</p>
+          </motion.div>
         </div>
       </div>
     );
   }
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-600"></div>
-      </div>
-    );
+  if (loading && !isEditProduct) {
+    return <LoadingSpinner size="large" text="Chargement des produits..." variant="cyber" />;
   }
 
   // Afficher le formulaire si on est en mode création ou édition
@@ -101,112 +110,161 @@ const AdminProducts = () => {
 
   if (isEditProduct) {
     if (loading) {
-      return (
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-600"></div>
-        </div>
-      );
+      return <LoadingSpinner size="large" text="Chargement du produit..." variant="cyber" />;
     }
     return <AdminProductForm product={editingProduct} onSave={handleSaveProduct} />;
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Manage Products</h1>
-        <Link to="/admin/products/new" className="btn-primary">
-          Add New Product
-        </Link>
-      </div>
+    <div className="min-h-screen bg-bg cyber-grid">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex justify-between items-center mb-8"
+        >
+          <div>
+            <h1 className="heading-secondary-cyber mb-2">GESTION TECH</h1>
+            <p className="text-muted">Interface d'administration des produits</p>
+          </div>
+          <Link to="/admin/products/new" className="btn-neon group">
+            <Plus className="mr-2 h-5 w-5 group-hover:animate-pulse" />
+            <span>NOUVEAU PRODUIT</span>
+          </Link>
+        </motion.div>
 
-      <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Product
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Category
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Price
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Stock
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {products.map((product) => (
-                <tr key={product._id}>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10">
-                        <img
-                          className="h-10 w-10 rounded-full object-cover"
-                          src={product.images[0]}
-                          alt={product.name}
-                        />
-                      </div>
-                      <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">
-                          {product.name}
-                        </div>
-                        <div className="text-sm text-gray-500">
-                          {product.brand}
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                      {product.category}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    ${product.price}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {product.stock}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                      product.isActive 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-red-100 text-red-800'
-                    }`}>
-                      {product.isActive ? 'Active' : 'Inactive'}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <div className="flex space-x-2">
-                      <Link
-                        to={`/admin/products/${product._id}/edit`}
-                        className="text-indigo-600 hover:text-indigo-900"
-                      >
-                        Edit
-                      </Link>
-                      <button
-                        onClick={() => handleDelete(product._id)}
-                        className="text-red-600 hover:text-red-900"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
+        {/* Products Table */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="card-cyber overflow-hidden"
+        >
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-primary/20">
+              <thead className="bg-card/50">
+                <tr>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    PRODUIT
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    CATÉGORIE
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    PRIX
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    STOCK
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    STATUT
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text uppercase tracking-wider font-orbitron">
+                    ACTIONS
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="bg-card/30 divide-y divide-primary/10">
+                {products.map((product, index) => (
+                  <motion.tr 
+                    key={product._id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="hover:bg-primary/5 transition-colors duration-300"
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0 h-12 w-12">
+                          <img
+                            className="h-12 w-12 rounded-lg object-cover border border-primary/20"
+                            src={product.images[0]}
+                            alt={product.name}
+                          />
+                        </div>
+                        <div className="ml-4">
+                          <div className="text-sm font-medium text-text font-poppins">
+                            {product.name}
+                          </div>
+                          <div className="text-sm text-muted">
+                            {product.brand}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="badge-cyber">
+                        {product.category}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-primary font-semibold">
+                      ${product.price}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
+                      {product.stock}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                        product.isActive 
+                          ? 'bg-green-400/20 text-green-400 border border-green-400/30' 
+                          : 'bg-red-400/20 text-red-400 border border-red-400/30'
+                      }`}>
+                        {product.isActive ? 'ACTIF' : 'INACTIF'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                      <div className="flex space-x-3">
+                        <Link
+                          to={`/admin/products/${product._id}/edit`}
+                          className="text-primary hover:text-accent transition-colors duration-300 flex items-center space-x-1 group"
+                        >
+                          <Edit className="h-4 w-4 group-hover:animate-pulse" />
+                          <span>MODIFIER</span>
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(product._id)}
+                          className="text-red-400 hover:text-red-300 transition-colors duration-300 flex items-center space-x-1 group"
+                        >
+                          <Trash2 className="h-4 w-4 group-hover:animate-pulse" />
+                          <span>SUPPRIMER</span>
+                        </button>
+                      </div>
+                    </td>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+
+        {/* Stats Cards */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8"
+        >
+          <div className="card-cyber p-6 text-center">
+            <Cpu className="h-8 w-8 text-primary mx-auto mb-3" />
+            <h3 className="text-2xl font-bold text-text mb-1">{products.length}</h3>
+            <p className="text-muted font-poppins">Produits Total</p>
+          </div>
+          <div className="card-cyber p-6 text-center">
+            <Zap className="h-8 w-8 text-accent mx-auto mb-3" />
+            <h3 className="text-2xl font-bold text-text mb-1">
+              {products.filter(p => p.isActive).length}
+            </h3>
+            <p className="text-muted font-poppins">Produits Actifs</p>
+          </div>
+          <div className="card-cyber p-6 text-center">
+            <Brain className="h-8 w-8 text-primary mx-auto mb-3" />
+            <h3 className="text-2xl font-bold text-text mb-1">
+              {products.reduce((sum, p) => sum + p.stock, 0)}
+            </h3>
+            <p className="text-muted font-poppins">Stock Total</p>
+          </div>
+        </motion.div>
       </div>
     </div>
   );

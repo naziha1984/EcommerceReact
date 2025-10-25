@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Star, Shield, Truck, Crown, Sparkles, Zap, Cpu, Eye, Target, Brain } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { productsAPI } from '../utils/api';
@@ -24,67 +26,256 @@ const Home = () => {
   }, []);
 
   if (loading) {
-    return <LoadingSpinner size="large" text="Loading products..." />;
+    return <LoadingSpinner size="large" text="Chargement des produits..." />;
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 rounded-lg text-white p-8 mb-12">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl font-bold mb-4">Welcome to E-Shop</h1>
-          <p className="text-xl mb-6">Discover amazing products at great prices</p>
-          <Link to="/products" className="bg-white text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
-            Shop Now
-          </Link>
-        </div>
-      </div>
+    <div className="min-h-screen bg-bg cyber-grid">
+      {/* Hero Section High-Tech */}
+      <motion.section 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        {/* Cyber Background */}
+        <div className="absolute inset-0 bg-dark-gradient" />
+        <div className="absolute inset-0 bg-cyber-gradient opacity-5" />
+        
+        {/* Animated Background Elements */}
+        <motion.div
+          animate={{ 
+            rotate: 360,
+            scale: [1, 1.1, 1]
+          }}
+          transition={{ 
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-20 right-20 w-64 h-64 border border-primary/20 rounded-full"
+        />
+        <motion.div
+          animate={{ 
+            rotate: -360,
+            scale: [1, 0.9, 1]
+          }}
+          transition={{ 
+            duration: 15,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute bottom-20 left-20 w-48 h-48 border border-accent/20 rounded-full"
+        />
+        
+        {/* Hero Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="text-center">
+            <motion.div
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="mb-8"
+            >
+              <div className="inline-flex items-center space-x-2 glass-cyber border border-primary/30 rounded-full px-6 py-3 mb-8">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                >
+                  <Cpu className="h-5 w-5 text-primary" />
+                </motion.div>
+                <span className="text-primary text-sm font-medium tracking-wider">TECHNOLOGIE AVANCÉE</span>
+              </div>
+              
+              <h1 className="heading-cyber mb-6">
+                FUTURE
+                <span className="block text-accent animate-neon-pulse">TECHNOLOGY</span>
+              </h1>
+              
+              <p className="text-xl text-text/80 max-w-3xl mx-auto mb-8 leading-relaxed font-poppins">
+                Découvrez l'avenir du commerce électronique avec notre interface révolutionnaire et nos produits de pointe.
+              </p>
+            </motion.div>
 
-      {/* Featured Products */}
-      <div className="mb-12">
-        <h2 className="text-3xl font-bold text-gray-900 mb-8">Featured Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
+            <motion.div
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6"
+            >
+              <Link to="/products" className="btn-neon group">
+                <Zap className="mr-2 h-5 w-5 group-hover:animate-pulse" />
+                <span>ACTIVER L'INTERFACE</span>
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+              </Link>
+              
+              <Link to="/products" className="btn-ghost-cyber group">
+                <Eye className="mr-2 h-5 w-5 group-hover:animate-pulse" />
+                <span>EXPLORER</span>
+              </Link>
+            </motion.div>
+          </div>
         </div>
-        <div className="text-center mt-8">
-          <Link to="/products" className="btn-primary">
-            View All Products
-          </Link>
-        </div>
-      </div>
 
-      {/* Features */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div className="text-center">
-          <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
+        {/* Floating Tech Elements */}
+        <motion.div
+          animate={{ 
+            y: [0, -30, 0],
+            rotate: [0, 180, 360]
+          }}
+          transition={{ 
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-32 right-32 w-16 h-16 border border-primary/30 rounded-lg rotate-45"
+        />
+        <motion.div
+          animate={{ 
+            y: [0, 30, 0],
+            rotate: [0, -180, -360]
+          }}
+          transition={{ 
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute bottom-32 left-32 w-12 h-12 border border-accent/30 rounded-full"
+        />
+      </motion.section>
+
+      {/* Featured Products High-Tech */}
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="py-20 glass-cyber-strong"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center space-x-2 glass-cyber border border-primary/30 rounded-full px-6 py-3 mb-8"
+            >
+              <Target className="h-5 w-5 text-primary animate-pulse" />
+              <span className="text-primary text-sm font-medium tracking-wider">PRODUITS SÉLECTIONNÉS</span>
+            </motion.div>
+            
+            <h2 className="heading-secondary-cyber mb-6">
+              COLLECTION TECH
+            </h2>
+            
+            <p className="text-text/80 text-lg max-w-2xl mx-auto font-poppins">
+              Découvrez notre sélection de technologies de pointe et d'innovations révolutionnaires
+            </p>
           </div>
-          <h3 className="text-xl font-semibold mb-2">Free Shipping</h3>
-          <p className="text-gray-600">Free shipping on orders over $50</p>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"
+          >
+            {products.map((product, index) => (
+              <motion.div
+                key={product._id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <ProductCard product={product} />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <Link to="/products" className="btn-cyber group">
+              <span>ACCÉDER AU SYSTÈME</span>
+            </Link>
+          </motion.div>
         </div>
-        <div className="text-center">
-          <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+      </motion.section>
+
+      {/* Tech Features */}
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="py-20"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="heading-secondary-cyber mb-6">
+              TECHNOLOGIES INTÉGRÉES
+            </h2>
+            <p className="text-text/80 text-lg max-w-2xl mx-auto font-poppins">
+              Des fonctionnalités avancées pour une expérience utilisateur révolutionnaire
+            </p>
           </div>
-          <h3 className="text-xl font-semibold mb-2">Quality Guarantee</h3>
-          <p className="text-gray-600">30-day money back guarantee</p>
-        </div>
-        <div className="text-center">
-          <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
-            </svg>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Zap,
+                title: "Interface Ultra-Rapide",
+                description: "Technologie de pointe pour des performances optimales et une réactivité instantanée",
+                color: "text-primary",
+                bgColor: "bg-primary/10"
+              },
+              {
+                icon: Shield,
+                title: "Sécurité Quantique",
+                description: "Protection avancée avec chiffrement quantique et authentification biométrique",
+                color: "text-accent",
+                bgColor: "bg-accent/10"
+              },
+              {
+                icon: Brain,
+                title: "IA Prédictive",
+                description: "Intelligence artificielle pour des recommandations personnalisées et une expérience adaptative",
+                color: "text-primary",
+                bgColor: "bg-primary/10"
+              }
+            ].map((feature, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -10, scale: 1.02 }}
+                className="text-center group card-cyber p-8"
+              >
+                <motion.div 
+                  whileHover={{ scale: 1.2, rotate: 10 }}
+                  className={`${feature.bgColor} w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:shadow-neon transition-all duration-300`}
+                >
+                  <feature.icon className={`h-10 w-10 ${feature.color} group-hover:animate-pulse transition-all duration-300`} />
+                </motion.div>
+                <h3 className="text-xl font-semibold text-text mb-4 group-hover:text-primary transition-colors duration-300 font-orbitron">
+                  {feature.title}
+                </h3>
+                <p className="text-text/70 leading-relaxed font-poppins">
+                  {feature.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
-          <h3 className="text-xl font-semibold mb-2">24/7 Support</h3>
-          <p className="text-gray-600">Round the clock customer support</p>
         </div>
-      </div>
+      </motion.section>
     </div>
   );
 };
