@@ -118,9 +118,13 @@ const ProductDetail = () => {
 
           <div className="mb-6">
             <div className="flex items-center space-x-4">
-              <span className="text-3xl font-bold text-primary-600">${product.price}</span>
+              <span className="text-3xl font-bold text-primary-600">
+                {product.price} DT
+              </span>
               {product.originalPrice > product.price && (
-                <span className="text-xl text-gray-500 line-through">${product.originalPrice}</span>
+                <span className="text-xl text-gray-500 line-through">
+                  {product.originalPrice} DT
+                </span>
               )}
             </div>
             {product.originalPrice > product.price && (

@@ -44,8 +44,8 @@ const Cart = () => {
         {/* Cart Items */}
         <div className="lg:col-span-2">
           <div className="space-y-4">
-            {items.map((item) => (
-              <div key={item.id} className="card p-6">
+            {items.map((item, index) => (
+              <div key={item._id || item.id || `${item.name}-${index}`} className="card p-6">
                 <div className="flex items-center space-x-4">
                   <img
                     src={item.image}
@@ -54,7 +54,7 @@ const Cart = () => {
                   />
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-gray-900">{item.name}</h3>
-                    <p className="text-gray-600">${item.price}</p>
+                    <p className="text-gray-600">{item.price} DT</p>
                   </div>
                   <div className="flex items-center space-x-2">
                     <button
@@ -73,7 +73,7 @@ const Cart = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-lg font-semibold text-gray-900">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {(item.price * item.quantity).toFixed(2)} DT
                     </p>
                     <button
                       onClick={() => removeFromCart(item.id)}
@@ -95,24 +95,24 @@ const Cart = () => {
             
             <div className="space-y-2 mb-4">
               <div className="flex justify-between">
-                <span className="text-gray-600">Subtotal</span>
-                <span className="font-medium">${getTotalPrice().toFixed(2)}</span>
+                <span className="text-gray-600">Sous-total</span>
+                <span className="font-medium">{getTotalPrice().toFixed(2)} DT</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Shipping</span>
+                <span className="text-gray-600">Livraison</span>
                 <span className="font-medium">
-                  {getTotalPrice() > 50 ? 'Free' : '$10.00'}
+                  {getTotalPrice() > 50 ? 'Gratuite' : '10 DT'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Tax</span>
-                <span className="font-medium">${(getTotalPrice() * 0.1).toFixed(2)}</span>
+                <span className="text-gray-600">Taxe</span>
+                <span className="font-medium">{(getTotalPrice() * 0.1).toFixed(2)} DT</span>
               </div>
               <hr className="my-2" />
               <div className="flex justify-between text-lg font-semibold">
                 <span>Total</span>
                 <span>
-                  ${(getTotalPrice() + (getTotalPrice() > 50 ? 0 : 10) + (getTotalPrice() * 0.1)).toFixed(2)}
+                  {(getTotalPrice() + (getTotalPrice() > 50 ? 0 : 10) + (getTotalPrice() * 0.1)).toFixed(2)} DT
                 </span>
               </div>
             </div>

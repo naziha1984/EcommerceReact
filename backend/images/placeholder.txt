@@ -1,3 +1,0 @@
-# Images de produits
-# Ce fichier sert de placeholder pour le dossier images
-# Les images réelles seront ajoutées ici

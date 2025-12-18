@@ -18,16 +18,12 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        // Simulate API calls
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        setStats({
-          totalProducts: 150,
-          totalOrders: 89,
-          totalUsers: 234,
-          totalRevenue: 12500
-        });
+        const res = await axios.get('/api/admin/stats');
+        if (res.data?.success && res.data?.data) {
+          setStats(res.data.data);
+        }
       } catch (error) {
-        console.error('Error fetching stats:', error);
+        console.error('Error fetching admin stats:', error);
       } finally {
         setLoading(false);
       }
@@ -63,7 +59,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-bg cyber-grid">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-sky-50 to-slate-100 cyber-grid">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <motion.div 
@@ -137,7 +133,9 @@ const AdminDashboard = () => {
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted font-poppins">REVENUS TOTAL</p>
-                <p className="text-2xl font-semibold text-text font-orbitron">${stats.totalRevenue.toLocaleString()}</p>
+                <p className="text-2xl font-semibold text-text font-orbitron">
+                  {stats.totalRevenue.toLocaleString()} DT
+                </p>
               </div>
             </div>
           </motion.div>

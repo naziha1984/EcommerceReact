@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
+import {
   ShoppingCart, 
   Heart, 
   Star, 
@@ -15,10 +15,40 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
+// Images de fallback par catégorie (hébergées en ligne ou à remplacer par vos propres assets)
+const CATEGORY_PLACEHOLDERS = {
+  smartphones: 'https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=800',
+  laptops: 'https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=800',
+  audio: 'https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&w=800',
+  tablets: 'https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg?auto=compress&cs=tinysrgb&w=800',
+  smartwatches: 'https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=800',
+  gaming: 'https://images.pexels.com/photos/907230/pexels-photo-907230.jpeg?auto=compress&cs=tinysrgb&w=800',
+};
+
+const DEFAULT_PLACEHOLDER =
+  'https://images.pexels.com/photos/325153/pexels-photo-325153.jpeg?auto=compress&cs=tinysrgb&w=800';
+
 const ProductCard = memo(({ product }) => {
   const { addToCart } = useCart();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  const primaryImage =
+    Array.isArray(product.images) && product.images.length > 0
+      ? product.images[0]
+      : null;
+
+  // On résout l'URL finale de l'image produit :
+  // - URL absolue (http/https) ou data URI → utilisée telle quelle
+  // - Chemin relatif ou vide → fallback par catégorie, puis fallback global
+  const resolvedImage = (() => {
+    if (typeof primaryImage === 'string') {
+      if (primaryImage.startsWith('http') || primaryImage.startsWith('data:')) {
+        return primaryImage;
+      }
+    }
+    return CATEGORY_PLACEHOLDERS[product.category] || DEFAULT_PLACEHOLDER;
+  })();
 
   const handleAddToCart = (e) => {
     if (e) {
@@ -45,14 +75,19 @@ const ProductCard = memo(({ product }) => {
       className="card-hover-cyber group relative overflow-hidden"
     >
       <Link to={`/product/${product._id}`} className="block">
-        {/* Product Image Container */}
-        <div className="relative aspect-square overflow-hidden">
+        {/* Product Image */}
+        <div className="relative aspect-square overflow-hidden rounded-2xl bg-slate-100">
           <motion.img
-            src={product.images[0]}
+            src={resolvedImage}
             alt={product.name}
+            loading="lazy"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             whileHover={{ scale: 1.1 }}
             transition={{ duration: 0.5 }}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = DEFAULT_PLACEHOLDER;
+            }}
           />
           
           {/* Tech Badge */}
@@ -73,7 +108,7 @@ const ProductCard = memo(({ product }) => {
           <motion.div 
             initial={{ opacity: 0 }}
             whileHover={{ opacity: 1 }}
-            className="absolute inset-0 bg-bg/90 backdrop-blur-cyber flex items-center justify-center space-x-4"
+            className="absolute inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center space-x-4"
           >
             <motion.button
               whileHover={{ scale: 1.1 }}
@@ -81,14 +116,14 @@ const ProductCard = memo(({ product }) => {
               onClick={(e) => {
                 handleAddToCart(e);
               }}
-              className="bg-primary hover:bg-accent text-bg p-3 rounded-full shadow-neon transition-colors duration-300"
+              className="bg-primary hover:bg-primary-dark text-white p-3 rounded-full shadow-neon transition-colors duration-300"
             >
               <ShoppingCart className="h-5 w-5" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-accent/20 hover:bg-accent/30 text-accent p-3 rounded-full backdrop-blur-sm transition-colors duration-300 border border-accent/30"
+              className="bg-indigo-50 hover:bg-indigo-100 text-primary p-3 rounded-full transition-colors duration-200 border border-indigo-100"
             >
               <Heart className="h-5 w-5" />
             </motion.button>
@@ -128,13 +163,21 @@ const ProductCard = memo(({ product }) => {
 
           {/* Price and Add to Cart */}
           <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-2">
-              <span className="text-2xl font-bold text-primary animate-neon-pulse">
-                ${product.price}
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold text-primary">
+                {new Intl.NumberFormat('fr-TN', {
+                  style: 'currency',
+                  currency: 'TND',
+                  minimumFractionDigits: 0,
+                }).format(product.price)}
               </span>
               {product.originalPrice > product.price && (
                 <span className="text-sm text-muted line-through">
-                  ${product.originalPrice}
+                  {new Intl.NumberFormat('fr-TN', {
+                    style: 'currency',
+                    currency: 'TND',
+                    minimumFractionDigits: 0,
+                  }).format(product.originalPrice)}
                 </span>
               )}
             </div>

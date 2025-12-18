@@ -199,7 +199,7 @@ const AdminProducts = () => {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-primary font-semibold">
-                      ${product.price}
+                      {product.price} DT
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {product.stock}

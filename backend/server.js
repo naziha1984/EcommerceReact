@@ -4,6 +4,23 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 const fs = require('fs');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const User = require('./models/User');
+const Order = require('./models/Order');
+
+// 载入环境变量
+dotenv.config({ path: path.join(__dirname, 'config.env') });
+
+// 连接 MongoDB（用于用户/认证）
+if (process.env.MONGODB_URI) {
+  mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => console.log('✅ MongoDB connecté pour les utilisateurs'))
+    .catch((err) =>
+      console.error('❌ Erreur de connexion MongoDB:', err.message)
+    );
+}
 
 const app = express();
 
@@ -11,8 +28,31 @@ const app = express();
 app.use(helmet({
   crossOriginEmbedderPolicy: false
 }));
+// CORS - en dev on accepte localhost sur plusieurs ports (3000, 3001, 3002)
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:3002',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:3001',
+  'http://127.0.0.1:3002',
+];
+
+const isDev = process.env.NODE_ENV !== 'production';
+
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+  origin: (origin, callback) => {
+    // Autoriser requêtes sans origin (ex: Postman)
+    if (!origin) return callback(null, true);
+
+    // En développement, on relâche CORS pour éviter les blocages avec les IP locales (ex: 10.x.x.x)
+    if (isDev) return callback(null, true);
+
+    // En production, on vérifie la liste blanche
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -572,6 +612,55 @@ app.get('/api/database/status', (req, res) => {
   });
 });
 
+// Endpoint d'analytics pour le tableau de bord admin
+app.get('/api/admin/stats', async (req, res) => {
+  try {
+    const totalProducts = mockProducts.length;
+
+    let totalUsers = 0;
+    let totalOrders = 0;
+    let totalRevenue = 0;
+
+    try {
+      totalUsers = await User.countDocuments();
+
+      const ordersAgg = await Order.aggregate([
+        {
+          $group: {
+            _id: null,
+            totalOrders: { $sum: 1 },
+            totalRevenue: { $sum: '$totalAmount' }
+          }
+        }
+      ]);
+
+      if (ordersAgg.length > 0) {
+        totalOrders = ordersAgg[0].totalOrders || 0;
+        totalRevenue = ordersAgg[0].totalRevenue || 0;
+      }
+    } catch (error) {
+      console.error('Erreur lors du calcul des statistiques admin:', error.message);
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        totalProducts,
+        totalUsers,
+        totalOrders,
+        totalRevenue
+      }
+    });
+  } catch (error) {
+    console.error('Erreur /api/admin/stats:', error.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Erreur lors du chargement des statistiques admin',
+      error: error.message
+    });
+  }
+});
+
 app.get('/api/products/:id', (req, res) => {
   const product = mockProducts.find(p => p._id === req.params.id);
   if (!product) {
@@ -676,59 +765,13 @@ app.delete('/api/products/:id', (req, res) => {
   });
 });
 
-// Mock auth endpoints
-app.post('/api/auth/login', (req, res) => {
-  const { email, password } = req.body;
-  if (email === 'admin@cybertech.com' && password === 'admin123') {
-    res.json({
-      success: true,
-      token: 'mock-jwt-token-' + Date.now(),
-      user: {
-        _id: '1',
-        name: 'Admin',
-        email: 'admin@cybertech.com',
-        role: 'admin'
-      }
-    });
-  } else {
-    res.status(401).json({
-      success: false,
-      message: 'Invalid credentials'
-    });
-  }
-});
+// Auth réelle (MongoDB + JWT)
+const authController = require('./controllers/authController');
+const { protect } = require('./middleware/auth');
 
-app.post('/api/auth/register', (req, res) => {
-  res.json({
-    success: true,
-    token: 'mock-jwt-token-' + Date.now(),
-    user: {
-      _id: Date.now().toString(),
-      name: req.body.name,
-      email: req.body.email,
-      role: 'user'
-    }
-  });
-});
-
-app.get('/api/auth/me', (req, res) => {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) {
-    return res.status(401).json({
-      success: false,
-      message: 'No token provided'
-    });
-  }
-  res.json({
-    success: true,
-    user: {
-      _id: '1',
-      name: 'Admin',
-      email: 'admin@cybertech.com',
-      role: 'admin'
-    }
-  });
-});
+app.post('/api/auth/register', authController.register);
+app.post('/api/auth/login', authController.login);
+app.get('/api/auth/me', protect, authController.getMe);
 
 // Mock user profile endpoints
 app.get('/api/users/profile', (req, res) => {

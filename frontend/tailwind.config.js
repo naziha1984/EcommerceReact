@@ -6,19 +6,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // High-Tech Color Palette
-        bg: '#0A0F1C',           // Noir bleuté profond
-        card: '#101828',         // Gris acier sombre
-        primary: '#00CFFF',      // Bleu néon clair
-        'primary-dark': '#007F99', // Bleu pétrole
-        accent: '#6BFFE3',       // Cyan luminescent
-        text: '#E4E8F0',         // Gris très clair
-        muted: '#8A93A6',        // Gris bleuté doux
-        
-        // Legacy colors for compatibility
-        gold: '#6BFFE3',         // Cyan pour remplacer l'or
-        'gold-dark': '#00CFFF',  // Bleu néon pour remplacer l'or foncé
-        white: '#FFFFFF',
+        // Palette claire moderne (inspiration Apple / Samsung)
+        bg: '#f3f4f6',            // slate-100
+        card: '#ffffff',          // surface cartes
+        primary: '#0ea5e9',       // sky-500
+        'primary-dark': '#0284c7',
+        accent: '#22c55e',        // vert léger pour accents éventuels
+        text: '#0f172a',          // slate-900
+        muted: '#6b7280',         // slate-500
+
+        // Legacy compatibility aliases
+        gold: '#0ea5e9',
+        'gold-dark': '#0284c7',
+        white: '#FFFFFF'
       },
       fontFamily: {
         'orbitron': ['Orbitron', 'monospace'],  // Titres futuristes
@@ -26,15 +26,11 @@ module.exports = {
         'inter': ['Inter', 'sans-serif'],      // Fallback
       },
       animation: {
-        // Animations High-Tech
+        // Subtle animations
         'fade-in': 'fadeIn 0.5s ease-out',
         'slide-up': 'slideUp 0.4s ease-out',
         'scale-in': 'scaleIn 0.3s ease-out',
-        'neon-pulse': 'neonPulse 2s ease-in-out infinite alternate',
-        'glow-slow': 'glowSlow 3s ease-in-out infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'matrix': 'matrix 20s linear infinite',
-        'cyber-glow': 'cyberGlow 1.5s ease-in-out infinite alternate',
+        'float': 'float 6s ease-in-out infinite'
       },
       keyframes: {
         fadeIn: { 
@@ -49,59 +45,26 @@ module.exports = {
           '0%': { transform: 'scale(0.9)', opacity: '0' }, 
           '100%': { transform: 'scale(1)', opacity: '1' } 
         },
-        neonPulse: { 
-          '0%': { 
-            boxShadow: '0 0 5px #00CFFF, 0 0 10px #00CFFF, 0 0 15px #00CFFF',
-            textShadow: '0 0 5px #00CFFF'
-          }, 
-          '100%': { 
-            boxShadow: '0 0 10px #00CFFF, 0 0 20px #00CFFF, 0 0 30px #00CFFF',
-            textShadow: '0 0 10px #00CFFF'
-          } 
-        },
-        glowSlow: {
-          '0%, 100%': { 
-            boxShadow: '0 0 20px rgba(0, 207, 255, 0.3)',
-            borderColor: '#00CFFF'
-          },
-          '50%': { 
-            boxShadow: '0 0 30px rgba(0, 207, 255, 0.6)',
-            borderColor: '#6BFFE3'
-          }
-        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' }
         },
-        matrix: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' }
-        },
-        cyberGlow: {
-          '0%': { 
-            boxShadow: '0 0 5px #6BFFE3, inset 0 0 5px #6BFFE3',
-            borderColor: '#6BFFE3'
-          },
-          '100%': { 
-            boxShadow: '0 0 20px #6BFFE3, inset 0 0 20px #6BFFE3',
-            borderColor: '#00CFFF'
-          }
-        }
+        // removed neon/matrix/glow for a cleaner look
       },
       backdropBlur: { 
         xs: '2px',
         'cyber': '10px'
       },
       backgroundImage: {
-        'cyber-gradient': 'linear-gradient(135deg, #00CFFF 0%, #007F99 100%)',
-        'neon-gradient': 'linear-gradient(45deg, #00CFFF, #6BFFE3, #00CFFF)',
-        'dark-gradient': 'linear-gradient(135deg, #0A0F1C 0%, #101828 100%)',
+        'cyber-gradient': 'linear-gradient(135deg, #f9fafb 0%, #e5f3ff 50%, #eef2ff 100%)',
+        'neon-gradient': 'linear-gradient(135deg, rgba(14,165,233,0.08), rgba(59,130,246,0.04))',
+        'dark-gradient': 'linear-gradient(135deg, #ffffff 0%, #f9fafb 100%)',
       },
       boxShadow: {
-        'neon': '0 0 20px rgba(0, 207, 255, 0.5)',
-        'neon-lg': '0 0 30px rgba(0, 207, 255, 0.7)',
-        'cyber': '0 0 15px rgba(107, 255, 227, 0.4)',
-        'glow': '0 0 25px rgba(0, 207, 255, 0.3)',
+        'neon': '0 10px 25px rgba(15,23,42,0.08)',
+        'neon-lg': '0 25px 45px rgba(15,23,42,0.10)',
+        'cyber': '0 18px 40px rgba(15,23,42,0.12)',
+        'glow': '0 0 25px rgba(14,165,233,0.35)'
       }
     },
   },

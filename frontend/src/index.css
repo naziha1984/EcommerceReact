@@ -6,19 +6,19 @@
 
 @layer base {
   * {
-    @apply border-muted;
+    @apply border-transparent;
   }
   
   html {
     @apply bg-bg text-text font-poppins;
     scroll-behavior: smooth;
-    background: radial-gradient(ellipse at top, #0A0F1C 0%, #000000 100%);
+    background: linear-gradient(135deg, #f9fafb 0%, #e5f3ff 50%, #f9fafb 100%);
   }
   
   body {
     @apply bg-bg text-text antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
-    background: radial-gradient(ellipse at top, #0A0F1C 0%, #000000 100%);
+    background: transparent;
   }
   
   /* Custom scrollbar for High-Tech theme */
@@ -26,14 +26,9 @@
     width: 8px;
   }
   
-  ::-webkit-scrollbar-track {
-    @apply bg-card;
-  }
+  ::-webkit-scrollbar-track { @apply bg-white; }
   
-  ::-webkit-scrollbar-thumb {
-    @apply bg-primary rounded-full;
-    box-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
-  }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
   
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-accent;
@@ -42,90 +37,50 @@
 }
 
 @layer components {
-  /* High-Tech Button Styles */
+  /* Primary Button (modern) */
   .btn-neon {
-    @apply bg-transparent border-2 border-primary text-primary font-medium py-3 px-6 rounded-lg transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-neon hover:bg-primary hover:text-bg relative overflow-hidden;
+    @apply bg-primary text-slate-950 font-medium py-3 px-6 rounded-xl transition-all duration-200 ease-out hover:bg-primary-dark focus:ring-2 focus:ring-primary/40 shadow-glow;
   }
   
-  .btn-neon::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 207, 255, 0.3), transparent);
-    transition: left 0.5s;
-  }
+  .btn-neon::before { display: none; }
   
-  .btn-neon:hover::before {
-    left: 100%;
-  }
+  .btn-cyber { @apply bg-primary text-slate-950 py-3 px-6 rounded-xl hover:bg-primary-dark shadow-neon; }
   
-  .btn-cyber {
-    @apply bg-cyber-gradient text-bg font-medium py-4 px-8 rounded-lg transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-neon-lg border border-primary font-orbitron tracking-wider;
-  }
-  
-  .btn-ghost-cyber {
-    @apply bg-transparent hover:bg-primary/10 text-primary hover:text-accent font-medium py-2 px-4 rounded-lg transition-all duration-300 ease-out border border-primary/30 hover:border-accent;
-  }
+  .btn-ghost-cyber { @apply bg-transparent hover:bg-slate-900/60 text-slate-200 font-medium py-2.5 px-4 rounded-xl transition-colors duration-200 border border-slate-700; }
+  /* Variante plus claire pour la majorité des écrans */
+  .btn-ghost-cyber { @apply bg-transparent hover:bg-slate-100 text-slate-700 font-medium py-2.5 px-4 rounded-xl transition-colors duration-200 border border-slate-200; }
   
   /* High-Tech Input Styles */
-  .input-cyber {
-    @apply w-full px-4 py-3 bg-card border border-primary/30 rounded-lg text-text placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300 backdrop-blur-sm;
-  }
+  .input-cyber { @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 transition-all duration-200; }
   
   /* High-Tech Card Styles */
-  .card-cyber {
-    @apply bg-card/80 backdrop-blur-cyber rounded-xl shadow-2xl border border-primary/20 hover:border-primary/40 transition-all duration-300;
-  }
+  .card-cyber { @apply bg-white rounded-2xl shadow-sm border border-slate-200 hover:border-slate-300 transition-colors duration-200; }
   
-  .card-hover-cyber {
-    @apply card-cyber transition-all duration-300 ease-out hover:transform hover:-translate-y-2 hover:shadow-neon hover:border-primary/60;
-  }
+  .card-hover-cyber { @apply card-cyber transition-transform duration-200 ease-out hover:-translate-y-1 hover:shadow-neon; }
   
   /* High-Tech Typography */
-  .heading-cyber {
-    @apply font-orbitron text-4xl md:text-6xl font-bold text-text tracking-wider uppercase;
-    text-shadow: 0 0 20px rgba(0, 207, 255, 0.5);
-  }
+  .heading-cyber { @apply font-orbitron text-4xl md:text-6xl font-bold text-slate-900 tracking-tight; }
   
-  .heading-secondary-cyber {
-    @apply font-orbitron text-2xl md:text-4xl font-semibold text-text tracking-wide;
-  }
+  .heading-secondary-cyber { @apply font-orbitron text-2xl md:text-4xl font-semibold text-slate-900 tracking-tight; }
   
-  .text-cyber {
-    @apply text-text font-poppins;
-  }
+  .text-cyber { @apply text-slate-800 font-poppins; }
   
-  .text-muted-cyber {
-    @apply text-muted text-sm;
-  }
+  .text-muted-cyber { @apply text-slate-500 text-sm; }
   
   .text-neon {
     @apply text-primary font-medium;
-    text-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
   }
   
   /* High-Tech Badge */
-  .badge-cyber {
-    @apply bg-primary text-bg text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-accent/30;
-    box-shadow: 0 0 15px rgba(0, 207, 255, 0.3);
-  }
+  .badge-cyber { @apply bg-indigo-50 text-primary text-xs font-semibold px-3 py-1 rounded-full tracking-wide border border-indigo-100; }
   
   /* High-Tech Navigation */
-  .nav-link-cyber {
-    @apply text-text/80 hover:text-primary transition-colors duration-300 font-medium hover:shadow-neon;
-  }
+  .nav-link-cyber { @apply text-slate-600 hover:text-slate-900 transition-colors duration-200 font-medium; }
   
   /* High-Tech Modal */
-  .modal-overlay-cyber {
-    @apply fixed inset-0 bg-bg/90 backdrop-blur-cyber z-50;
-  }
+  .modal-overlay-cyber { @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50; }
   
-  .modal-content-cyber {
-    @apply bg-card/90 backdrop-blur-cyber border border-primary/30 rounded-2xl shadow-2xl;
-  }
+  .modal-content-cyber { @apply bg-white border border-slate-200 rounded-2xl shadow-xl; }
   
   /* High-Tech Animations */
   .animate-fade-in-cyber {
@@ -140,9 +95,7 @@
     @apply animate-scale-in;
   }
   
-  .animate-neon-pulse {
-    animation: neonPulse 2s ease-in-out infinite alternate;
-  }
+  .animate-neon-pulse { animation: none; }
   
   .animate-cyber-glow {
     animation: cyberGlow 1.5s ease-in-out infinite alternate;
@@ -150,11 +103,11 @@
   
   /* Glassmorphism Effects */
   .glass-cyber {
-    @apply bg-card/20 backdrop-blur-cyber border border-primary/20;
+    @apply bg-white/70 backdrop-blur-xs border border-slate-200;
   }
   
   .glass-cyber-strong {
-    @apply bg-card/40 backdrop-blur-cyber border border-primary/30;
+    @apply bg-white/90 backdrop-blur-xs border border-slate-200;
   }
   
   /* Focus states for accessibility */
@@ -163,16 +116,14 @@
   }
   
   /* Neon Divider */
-  .divider-cyber {
-    @apply h-px bg-gradient-to-r from-transparent via-primary to-transparent;
-    box-shadow: 0 0 10px rgba(0, 207, 255, 0.5);
-  }
+  .divider-cyber { @apply h-px bg-slate-200; }
   
   /* Cyber Grid Background */
-  .cyber-grid {
-    background-image: 
-      linear-gradient(rgba(0, 207, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 207, 255, 0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
+  .cyber-grid { 
+    background-image:
+      linear-gradient(to right, rgba(226,232,240,0.8) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226,232,240,0.8) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-color: transparent;
   }
 }

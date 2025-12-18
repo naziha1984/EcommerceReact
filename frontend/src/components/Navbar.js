@@ -6,15 +6,13 @@ import {
   User, 
   Menu, 
   X, 
-  Search,
-  Heart,
   Settings,
   Zap,
   Cpu,
-  Shield,
   LogOut,
   Crown
 } from 'lucide-react';
+import logoCyberTech from '../assets/images/logo.png';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import SearchBar from './SearchBar';
@@ -45,7 +43,7 @@ const Navbar = memo(() => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="bg-bg/70 backdrop-blur-cyber border-b border-primary/20 sticky top-0 z-50 cyber-grid"
+      className="bg-white/70 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
@@ -55,26 +53,14 @@ const Navbar = memo(() => {
             className="flex items-center"
           >
             <Link to="/" className="flex items-center space-x-3 group">
-              <motion.div
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.5 }}
-                className="relative"
-              >
-                <Cpu className="h-8 w-8 text-primary group-hover:text-accent transition-colors duration-300" />
-                <motion.div
-                  className="absolute inset-0 bg-primary/20 rounded-full blur-md"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-              </motion.div>
-              <div className="flex flex-col">
-                <span className="font-orbitron text-2xl font-bold text-text group-hover:text-primary transition-colors duration-300 tracking-wider">
-                  CYBER
-                </span>
-                <span className="font-poppins text-xs text-muted group-hover:text-accent transition-colors duration-300 tracking-widest">
-                  TECH
-                </span>
-              </div>
+              <img
+                src={logoCyberTech}
+                alt="Cyber Tech - E-commerce avancé"
+                className="h-10 w-auto object-contain"
+              />
+              <span className="font-orbitron text-xl font-bold text-text group-hover:text-primary transition-colors duration-300 tracking-wider">
+                CYBERTECH
+              </span>
             </Link>
           </motion.div>
 

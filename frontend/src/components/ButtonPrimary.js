@@ -18,9 +18,9 @@ const ButtonPrimary = ({
   };
 
   const variantClasses = {
-    primary: "bg-gold hover:bg-gold-dark text-bg border border-gold hover:border-gold-dark",
-    secondary: "bg-transparent hover:bg-muted text-white border border-muted hover:border-gold hover:text-gold",
-    ghost: "bg-transparent hover:bg-gold/10 text-gold hover:text-gold-dark border-0"
+    primary: "bg-primary hover:bg-primary-dark text-white border border-primary/10",
+    secondary: "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200",
+    ghost: "bg-transparent hover:bg-slate-100 text-slate-700 border-0"
   };
 
   return (
@@ -33,9 +33,9 @@ const ButtonPrimary = ({
         ${sizeClasses[size]}
         ${variantClasses[variant]}
         font-medium rounded-lg transition-all duration-300 ease-out
-        transform hover:shadow-lg hover:shadow-gold/25
+        transform hover:shadow-glow
         disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
-        focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-bg
+        focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-bg
         flex items-center justify-center space-x-2
         ${className}
       `}
