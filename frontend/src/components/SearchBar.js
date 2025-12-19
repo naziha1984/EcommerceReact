@@ -1,10 +1,17 @@
-import React, { useState, useCallback, memo } from 'react';
+import React, { useState, useCallback, useEffect, memo } from 'react';
 import { motion } from 'framer-motion';
 import { Search, X, Zap, Cpu } from 'lucide-react';
 
-const SearchBar = memo(({ onSearch, placeholder = "Rechercher des produits...", className = "" }) => {
-  const [query, setQuery] = useState('');
+const SearchBar = memo(({ onSearch, placeholder = "Rechercher des produits...", className = "", initialValue = "" }) => {
+  const [query, setQuery] = useState(initialValue);
   const [isFocused, setIsFocused] = useState(false);
+
+  // Mettre à jour la query si initialValue change (pour synchroniser avec l'URL)
+  useEffect(() => {
+    if (initialValue !== undefined) {
+      setQuery(initialValue);
+    }
+  }, [initialValue]);
 
   const handleSearch = useCallback((e) => {
     e.preventDefault();
@@ -12,6 +19,16 @@ const SearchBar = memo(({ onSearch, placeholder = "Rechercher des produits...", 
       onSearch(query);
     }
   }, [query, onSearch]);
+
+  // Recherche en temps réel (optionnel - décommenter si vous voulez la recherche instantanée)
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     if (onSearch && query.length > 0) {
+  //       onSearch(query);
+  //     }
+  //   }, 500);
+  //   return () => clearTimeout(timer);
+  // }, [query, onSearch]);
 
   const handleClear = useCallback(() => {
     setQuery('');

@@ -7,6 +7,24 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import { toast } from 'react-toastify';
 
+// Même logique d'image que dans ProductCard : on évite les /images/... qui font 404
+const resolveProductImage = (product, index = 0) => {
+  const primaryImage =
+    Array.isArray(product.images) && product.images.length > 0
+      ? product.images[index] || product.images[0]
+      : null;
+
+  if (typeof primaryImage === 'string') {
+    if (primaryImage.startsWith('http') || primaryImage.startsWith('data:')) {
+      return primaryImage;
+    }
+  }
+
+  // Fallback très simple : on réutilise la première image valide ou rien,
+  // le composant ProductCard affichera déjà un placeholder correct.
+  return primaryImage || '';
+};
+
 const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -43,9 +61,13 @@ const ProductDetail = () => {
       return;
     }
 
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
+    addToCart({
+      id: product._id || product.id,
+      name: product.name,
+      price: product.price,
+      image: resolveProductImage(product, 0),
+      quantity,
+    });
     toast.success('Product added to cart!');
   };
 
@@ -64,7 +86,7 @@ const ProductDetail = () => {
         <div>
           <div className="aspect-square mb-4">
             <img
-              src={product.images[selectedImage]}
+              src={resolveProductImage(product, selectedImage)}
               alt={product.name}
               className="w-full h-full object-cover rounded-lg"
             />

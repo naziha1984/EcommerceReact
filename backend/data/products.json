@@ -85,7 +85,7 @@
     "sku": "PIXEL8PRO001",
     "weight": 213,
     "images": [
-      "/images/pixel-8-pro.jpg"
+      "https://www.bing.com/th/id/OIP.5neX7AqWlRoEPiEeuF1pxAHaHa?w=191&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "Google Tensor G3",
@@ -108,7 +108,7 @@
       "ai"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-18T07:49:40.675Z"
   },
   {
     "_id": "4",
@@ -122,7 +122,7 @@
     "sku": "MBP-M3-001",
     "weight": 1600,
     "images": [
-      "/images/macbook-pro.jpg"
+      "https://www.bing.com/th/id/OIP.zarHFMhZNyJBtL6UeWPfVgHaFj?w=223&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "M3 Chip",
@@ -145,7 +145,7 @@
       "professional"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-18T07:50:36.858Z"
   },
   {
     "_id": "5",
@@ -159,7 +159,7 @@
     "sku": "DELL-XPS13-001",
     "weight": 1270,
     "images": [
-      "/images/dell-xps13.jpg"
+      "https://www.bing.com/th/id/OIP.ay1Mhr6vGKRwFLC9MbjTlwHaEK?w=244&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "InfinityEdge Display",
@@ -182,7 +182,7 @@
       "ultrabook"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-18T07:51:19.054Z"
   },
   {
     "_id": "6",
@@ -196,7 +196,7 @@
     "sku": "ASUS-ROG-G15",
     "weight": 2100,
     "images": [
-      "/images/asus-rog-g15.jpg"
+      "https://www.bing.com/th/id/OIP.eeAMN14xJ25k4zLfaycDSQHaFJ?w=247&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "RTX 4060",
@@ -219,7 +219,7 @@
       "asus"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-18T07:52:03.903Z"
   },
   {
     "_id": "7",
@@ -233,7 +233,7 @@
     "sku": "SONY-WH1000XM5",
     "weight": 250,
     "images": [
-      "/images/sony-wh1000xm5.jpg"
+      "https://www.bing.com/th/id/OIP.OyDkaG1nOKJv--fWEMAriAHaEw?w=324&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "Noise Canceling",
@@ -256,7 +256,7 @@
       "audio"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-18T07:52:45.106Z"
   },
   {
     "_id": "8",
@@ -270,7 +270,7 @@
     "sku": "AIRPODS-PRO2",
     "weight": 5.4,
     "images": [
-      "/images/airpods-pro2.jpg"
+      "https://sm.pcmag.com/t/pcmag_au/review/a/apple-airp/apple-airpods-pro-2nd-generation_6gby.1920.jpg"
     ],
     "features": [
       "Active Noise Cancellation",
@@ -293,7 +293,7 @@
       "wireless"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:26:01.620Z"
   },
   {
     "_id": "9",
@@ -307,7 +307,7 @@
     "sku": "BOSE-QC45",
     "weight": 240,
     "images": [
-      "/images/bose-qc45.jpg"
+      "https://www.headphonecheck.com/wp-content/uploads/Bose-QuietComfort-45-3-1920x1080.jpg"
     ],
     "features": [
       "Noise Canceling",
@@ -330,7 +330,7 @@
       "noise-canceling"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:26:59.685Z"
   },
   {
     "_id": "10",
@@ -344,7 +344,7 @@
     "sku": "IPAD-PRO-129",
     "weight": 682,
     "images": [
-      "/images/ipad-pro.jpg"
+      "https://www.bing.com/th/id/OIP.N7FN0jJk0DlZ9Xy8tw8GnAHaFj?w=312&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "M2 Chip",
@@ -367,7 +367,7 @@
       "professional"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:27:56.969Z"
   },
   {
     "_id": "11",
@@ -381,7 +381,7 @@
     "sku": "GALAXY-TAB-S9",
     "weight": 498,
     "images": [
-      "/images/galaxy-tab-s9.jpg"
+      "https://www.bing.com/th/id/OIP.60l4zWTeH8L4SZSxVpDCOwHaFP?w=221&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "S Pen Included",
@@ -404,7 +404,7 @@
       "s-pen"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:28:49.948Z"
   },
   {
     "_id": "12",
@@ -418,7 +418,7 @@
     "sku": "APPLE-WATCH-S9",
     "weight": 39,
     "images": [
-      "/images/apple-watch-s9.jpg"
+      "https://www.bing.com/th/id/OIP.DB6Ss7m8imms_U5JCWbxHwHaHa?w=181&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "Health Monitoring",
@@ -441,7 +441,7 @@
       "health"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:29:39.457Z"
   },
   {
     "_id": "13",
@@ -455,7 +455,7 @@
     "sku": "GALAXY-WATCH-6",
     "weight": 28.7,
     "images": [
-      "/images/galaxy-watch-6.jpg"
+      "https://www.bing.com/th/id/OIP.sNW8RM571Eq4WmO5trVK3QHaHa?w=185&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "Health Monitoring",
@@ -478,7 +478,7 @@
       "health"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:31:03.080Z"
   },
   {
     "_id": "14",
@@ -492,7 +492,7 @@
     "sku": "PS5-CONSOLE",
     "weight": 4200,
     "images": [
-      "/images/ps5-console.jpg"
+      "https://th.bing.com/th/id/R.cbf81e8031659a1e105b0b0d1ec993dc?rik=vraEN53pbbrpgA&pid=ImgRaw&r=0"
     ],
     "features": [
       "4K Gaming",
@@ -515,7 +515,7 @@
       "gaming"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:32:13.798Z"
   },
   {
     "_id": "15",
@@ -529,7 +529,7 @@
     "sku": "XBOX-SERIES-X",
     "weight": 4450,
     "images": [
-      "/images/xbox-series-x.jpg"
+      "https://www.bing.com/th/id/OIP.cqpwLt-8XBRrzWRqfBFW1gHaEK?w=254&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
     ],
     "features": [
       "4K Gaming",
@@ -552,6 +552,6 @@
       "gaming"
     ],
     "createdAt": "2025-10-25T18:13:16.770Z",
-    "updatedAt": "2025-10-25T18:13:16.770Z"
+    "updatedAt": "2025-12-19T05:33:08.813Z"
   }
 ]

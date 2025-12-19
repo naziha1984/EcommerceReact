@@ -62,7 +62,12 @@ const ProductCard = memo(({ product }) => {
       return;
     }
 
-    addToCart(product);
+    addToCart({
+      id: product._id || product.id,
+      name: product.name,
+      price: product.price,
+      image: resolvedImage,
+    });
     toast.success('Produit ajouté au panier !');
   };
 

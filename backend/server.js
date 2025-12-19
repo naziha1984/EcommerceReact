@@ -58,12 +58,15 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Rate limiting
+// Rate limiting (désactivé en développement pour éviter les erreurs 429)
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100 // limit each IP to 100 requests per windowMs
+  max: 100 // limite par IP en production
 });
-app.use(limiter);
+
+if (!isDev) {
+  app.use(limiter);
+}
 
 // Handle preflight requests
 app.options('*', cors());
